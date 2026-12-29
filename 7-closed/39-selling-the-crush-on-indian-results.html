@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selling the crush on Indian results | Research pipeline</title><meta name="description" content="Are options on Indian stocks too expensive just before results?">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("vault")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="../style.css"></head><body><div class="shell one">
+<header><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 27c5 0 6-7 11-7s6 4 17-13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="29" cy="28" r="3.6" fill="currentColor"/></svg><div><h1>Selling the crush on Indian results</h1><p class="by2">Study 39 · Earnings options · Ayush Roy</p></div><a class="go soft" href="../index.html">All studies</a><a class="go" href="https://royayush27.github.io/backtesting-vault/#study-39">Open in the Vault</a><button class="theme" id="theme" aria-label="Switch light and dark"><i>☀</i><i>☾</i></button></header><main><ol class="track" aria-label="Stage of this study"><li><a href="../index.html#1-hypotheses">Hypotheses</a></li><li><a href="../index.html#2-leads">Leads</a></li><li><a href="../index.html#3-advancements">Advancements</a></li><li><a href="../index.html#4-contenders">Potential contenders</a></li><li><a href="../index.html#5-paper">Paper trading</a></li><li><a href="../index.html#6-live">Live strategies</a></li><li class=on aria-current=step><a href="../index.html#7-closed">Closed</a></li></ol><div class="grid"><div class="card s6"><h2 class="k">The question</h2><p class="lead">Are options on Indian stocks too expensive just before results?</p></div><div class="card s6"><h2 class="k">The answer so far</h2><p class="lead">The median seller wins 10%, the average wins nothing.</p><div class="ends2"><span class="st"><i class="dot" style="--c:var(--red)"></i>Failed</span><span class="note0">It did not pass its test.</span></div></div><figure class="card s12 shot"><img loading="lazy" src="39-charts.png" alt="Chart saved with the study: Selling the crush on Indian results"><figcaption class="note">Chart saved with the study when it was run.</figcaption></figure><div class="card s12 prose"><h2>Why</h2><p>The IV crush is real, but Indian option prices already account for it. An ATM straddle sold the day before results loses its median buyer about 10.5% of premium by the day after (IS, OOS and holdout alike), but the mean seller gain is only +0.6% / +1.3% / -1.4%. The 5% worst events lose 67-75% of premium and the worst ones 300-1,000%, which cancels the steady small wins. Costs (about 3% of premium for a straddle round trip at 1% half-spread plus STT) then make it negative.</p>
+<ul>
+<li>
+<p>Hit rate is 61-68% for straddles and strangles, which is what makes the trade feel good and still lose.</p>
+</li>
+<li>
+<p>Calendars (short front, long next month) are the only structure with gross profit in every period (+3.3 / +1.3 / +1.5% of margin per event at M-1) because the long far leg hedges the jump; but four legs at stock-option spreads cost 2-2.6% and leave it net negative OOS and holdout.</p>
+</li>
+<li>
+<p>Iron flies cap the tail (worst event -35 to -85% of margin) but pay twice the costs: worst of all.</p>
+</li>
+<li>
+<p>Selling earlier (M-3) is worse than M-1 in every structure: IV keeps rising into the meeting, so the seller is short the run-up.</p>
+</li>
+<li>
+<p>Highest-IV third of events earned +1.9% / +5.0% of premium IS / OOS before costs, then -2.9% in the holdout. Not stable enough to filter on.</p>
+</li>
+<li>
+<p>Cost assumption matters: bid-ask is assumed at 1% of premium (ATM) / 2% (OTM) per side; stock-option spreads in India are often wider outside the top 30 names, so real results are likely worse.</p>
+</li>
+</ul></div><div class="card s12 prose"><h2>The idea</h2><ul>
+<li>
+<p><strong>Edge:</strong> before a known event the market pays up for options on the stock (implied vol rises); after the news is
+  out that premium collapses (the 'IV crush'). Sellers earn the crush if the stock's actual move is smaller than the move
+  the options priced in.</p>
+</li>
+<li>
+<p><strong>Evidence:</strong> earnings-announcement options are systematically overpriced relative to the realised move in US data
+  (<a href="https://doi.org/10.1017/S0022109018000625">Gao, Xing &amp; Zhang, 'Anticipating Uncertainty: Straddles around Earnings Announcements', JFQA 2018</a>
+  find the opposite for long straddles bought days before; <a href="https://doi.org/10.1093/rfs/hhy081">Dubinsky, Johannes, Kaeck &amp; Seeger, RFS 2019</a>
+  measure the earnings jump premium). Indian evidence is thin; this is a direct test.</p>
+</li>
+</ul></div><div class="card s12 prose"><h2>The rule that was tested</h2><ul>
+<li>Sell options on F&amp;O stocks at the close 1 or 3 sessions before the results meeting; buy back at the close the day after. Straddle, 5% strangle, iron fly (10% wings) or calendar (short front, long next month). 8 variants.</li>
+</ul>
+<p>8 versions were tried, and the one shown was chosen on the early years only.
+Data: NSE F&amp;O bhavcopy stock options (daily settles) + NSE board-meeting intimations, 2010-01-04 to 2026-11-23; 119761 results meetings.</p></div><div class="card s12"><p class="note">IS: the years used to choose the rule. OOS: later years used to judge it. Holdout: the last year, opened once at the end. bp: hundredths of a percent.</p></div></div><nav class="pn" aria-label="Other studies at this stage"><a href="../7-closed/38-nifty-weekly-volatility-inversion-calendar.html"><small>Previous in closed</small>Nifty weekly volatility-inversion calendar</a><a href="../7-closed/40-india-results-calendar.html"><small>Next</small>India results calendar</a></nav></main></div><div class="tip" role="status"></div><script type="application/json" id="data">[]</script><script src="../cards.js"></script></body></html>

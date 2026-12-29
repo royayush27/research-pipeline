@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US earnings calendar | Research pipeline</title><meta name="description" content="Does the earnings calendar trade work on American stocks at prices you can really get?">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("vault")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="../style.css"></head><body><div class="shell one">
+<header><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 27c5 0 6-7 11-7s6 4 17-13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="29" cy="28" r="3.6" fill="currentColor"/></svg><div><h1>US earnings calendar</h1><p class="by2">Study 41 · Earnings options · Ayush Roy</p></div><a class="go soft" href="../index.html">All studies</a><a class="go" href="https://royayush27.github.io/backtesting-vault/#study-41">Open in the Vault</a><button class="theme" id="theme" aria-label="Switch light and dark"><i>☀</i><i>☾</i></button></header><main><ol class="track" aria-label="Stage of this study"><li><a href="../index.html#1-hypotheses">Hypotheses</a></li><li><a href="../index.html#2-leads">Leads</a></li><li><a href="../index.html#3-advancements">Advancements</a></li><li><a href="../index.html#4-contenders">Potential contenders</a></li><li><a href="../index.html#5-paper">Paper trading</a></li><li><a href="../index.html#6-live">Live strategies</a></li><li class=on aria-current=step><a href="../index.html#7-closed">Closed</a></li></ol><div class="grid"><div class="card s6"><h2 class="k">The question</h2><p class="lead">Does the earnings calendar trade work on American stocks at prices you can really get?</p></div><div class="card s6"><h2 class="k">The answer so far</h2><p class="lead">Good at the midpoint, negative at realistic fills.</p><div class="ends2"><span class="st"><i class="dot" style="--c:var(--red)"></i>Failed</span><span class="note0">It did not pass its test.</span></div></div><figure class="card s12 shot"><img loading="lazy" src="41-charts.png" alt="Chart saved with the study: US earnings calendar"><figcaption class="note">Chart saved with the study when it was run.</figcaption></figure><div class="card s12 prose"><h2>Why</h2><p>Mid-to-mid return on debit (next-weekly back leg): gap 10-25 points +9 to +12%; 25-50 points +14 to +23%; 50-75 points +8 to +47%, positive in every period. Gap &lt;= 0 loses.</p>
+<ul>
+<li>
+<p>The problem is the spread relative to the small debit: paying half of each leg's half-spread on entry and exit costs 60-100% of the debit, so every variant is deeply negative at fill_frac 0.5.</p>
+</li>
+<li>
+<p>Data: DoltHub end-of-day chains with closing bid/ask, snapshots about 3 days a week before 2025, so only events with a snapshot on the reaction day are used.</p>
+</li>
+</ul></div><div class="card s12 prose"><h2>The idea</h2><ul>
+<li>
+<p><strong>Risk:</strong> a large earnings gap sends both legs toward intrinsic value and the calendar loses most of its debit.</p>
+</li>
+<li>
+<p><strong>Evidence:</strong> earnings IV run-up and crush (<a href="https://doi.org/10.2307/2490496">Patell &amp; Wolfson, JAR 1979</a>;
+  <a href="https://doi.org/10.1093/rfs/hhy081">Dubinsky, Johannes, Kaeck &amp; Seeger, RFS 2019</a>); #13 found the double calendar
+  positive at mid but negative when crossing the full bid/ask on four legs.</p>
+</li>
+</ul></div><div class="card s12 prose"><h2>The rule that was tested</h2><ul>
+<li>Evening before the reaction day: sell the front (earnings-week) ATM call or put, buy the next weekly or the expiry &gt;= 28 days later, same strike, if IV gap &gt;= 0/25/50 vol points. Exit at the reaction day's close. Type: call, put, or chooser. Fills halfway between mid and touch. 18 variants.</li>
+</ul>
+<p>18 versions were tried, and the one shown was chosen on the early years only.
+Data: DoltHub US option chains (end-of-day bid/ask/IV) + earnings calendar, 2020-01-22 to 2026-11-20.</p></div></div><nav class="pn" aria-label="Other studies at this stage"><a href="../7-closed/40-india-results-calendar.html"><small>Previous in closed</small>India results calendar</a><a href="../7-closed/42-two-stage-calendar-study-us-and-india.html"><small>Next</small>Two-stage calendar study, US and India</a></nav></main></div><div class="tip" role="status"></div><script type="application/json" id="data">[]</script><script src="../cards.js"></script></body></html>

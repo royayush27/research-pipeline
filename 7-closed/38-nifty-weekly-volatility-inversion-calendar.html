@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nifty weekly volatility-inversion calendar | Research pipeline</title><meta name="description" content="When this week&#x27;s Nifty options are priced well above next week&#x27;s, does the gap close in time to profit?">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("vault")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="../style.css"></head><body><div class="shell one">
+<header><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 27c5 0 6-7 11-7s6 4 17-13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="29" cy="28" r="3.6" fill="currentColor"/></svg><div><h1>Nifty weekly volatility-inversion calendar</h1><p class="by2">Study 38 · India · Ayush Roy</p></div><a class="go soft" href="../index.html">All studies</a><a class="go" href="https://royayush27.github.io/backtesting-vault/#study-38">Open in the Vault</a><button class="theme" id="theme" aria-label="Switch light and dark"><i>☀</i><i>☾</i></button></header><main><ol class="track" aria-label="Stage of this study"><li><a href="../index.html#1-hypotheses">Hypotheses</a></li><li><a href="../index.html#2-leads">Leads</a></li><li><a href="../index.html#3-advancements">Advancements</a></li><li><a href="../index.html#4-contenders">Potential contenders</a></li><li><a href="../index.html#5-paper">Paper trading</a></li><li><a href="../index.html#6-live">Live strategies</a></li><li class=on aria-current=step><a href="../index.html#7-closed">Closed</a></li></ol><div class="grid"><div class="card s6"><h2 class="k">The question</h2><p class="lead">When this week&#x27;s Nifty options are priced well above next week&#x27;s, does the gap close in time to profit?</p></div><div class="card s6"><h2 class="k">The answer so far</h2><p class="lead">Rare signals and a fat left tail.</p><div class="ends2"><span class="st"><i class="dot" style="--c:var(--red)"></i>Failed</span><span class="note0">It did not pass its test.</span></div></div><figure class="card s12 shot"><img loading="lazy" src="38-charts.png" alt="Chart saved with the study: Nifty weekly volatility-inversion calendar"><figcaption class="note">Chart saved with the study when it was run.</figcaption></figure><div class="card s12 prose"><h2>Why</h2><p>The IS pick (2 vol-point gap, far leg two weeklies out, OTM option) makes a small net profit in every period (+Rs 417 / +829 / +3,475 per spread of 75 units; Sharpe 0.19 / 0.50 / 1.40), yet the sample is far too small to trust: inversions of 2+ vol points occur on only 3 to 6% of days, giving about 36 spreads in 7.8 years for this variant and 1 to 8 per period for the stricter thresholds.</p>
+<ul>
+<li>
+<p>The near weekly is usually CHEAPER than the next weekly at the same strike (mean gap -0.6 / -0.3 / +0.2 vol points), so the setup the idea needs is rare and tends to appear around events or just after a shock.</p>
+</li>
+<li>
+<p>IVs seldom converge within the hold: only 0 to 46% of spreads exit on convergence; most are closed on the forced exit the day before near expiry. So the trade is in practice a 3-day short of near-dated gamma, long far vega. It wins small and often loses big: worst spreads -Rs 4,600 to -11,000 against average wins of about Rs 2,000 to 3,000.</p>
+</li>
+<li>
+<p>Far leg two weeklies out (far2) beats the next weekly (far1) in every threshold, consistent with more vega and less gamma on the long leg.</p>
+</li>
+<li>
+<p>Data limits: daily settlement prices only, so entry is at the NEXT day's close after the signal (the gap has often moved by then) and the bid-ask is an assumption (Rs 0.15 near, 0.30 far per side). Intraday option data around inversions would be needed to test the trade as a trader would actually place it.</p>
+</li>
+</ul></div><div class="card s12 prose"><h2>The idea</h2><ul>
+<li>
+<p><strong>What the trade really is:</strong> short near-dated gamma, long far-dated vega. It earns if the index stays quiet over the
+  next few sessions (near option decays fast) and loses on a big move, because the near option's gamma is much larger.
+  Near IV is often above far IV for a reason: an event (RBI, budget, election, US data) or a recent shock in the near week.</p>
+</li>
+<li>
+<p><strong>Related evidence:</strong> term-structure inversions usually reflect realised-vol spikes that mean-revert
+  (<a href="https://doi.org/10.1017/S0022109017000564">Johnson, JFQA 2017</a>); short-dated options are priced richest
+  (<a href="https://doi.org/10.1016/j.jfineco.2020.04.001">Muravyev &amp; Ni, JFE 2020</a>, option losses come mostly overnight).</p>
+</li>
+</ul></div><div class="card s12 prose"><h2>The rule that was tested</h2><ul>
+<li>Close t: if IV(near weekly) - IV(next or next-but-one weekly) at the ATM strike &gt;= 2/4/6 vol points, at the next close sell the near and buy the far (same strike, OTM type or straddle). Exit the close after the gap is &lt;= 0.5 vol points, or the day before near expiry. 12 variants.</li>
+</ul>
+<p>12 versions were tried, and the one shown was chosen on the early years only.
+Data: NSE F&amp;O bhavcopy NIFTY index options (daily settles), 2019-02-11 to 2026-11-20.</p></div><div class="card s12"><p class="note">IS: the years used to choose the rule. OOS: later years used to judge it. Holdout: the last year, opened once at the end. bp: hundredths of a percent.</p></div></div><nav class="pn" aria-label="Other studies at this stage"><a href="../7-closed/37-index-inclusion-and-exclusion.html"><small>Previous in closed</small>Index inclusion and exclusion</a><a href="../7-closed/39-selling-the-crush-on-indian-results.html"><small>Next</small>Selling the crush on Indian results</a></nav></main></div><div class="tip" role="status"></div><script type="application/json" id="data">[]</script><script src="../cards.js"></script></body></html>
