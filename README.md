@@ -1,8 +1,10 @@
 # Research pipeline
 
-**155 trading studies and 5 open ideas, sorted by how far each one got. 114 were closed, 2 rules trade live.**
+**156 trading studies and 5 open ideas, sorted by how far each one got. 115 were closed, 2 rules trade live.**
 
 By Ayush Roy · [Open the pipeline](https://royayush27.github.io/research-pipeline/) · [Open the Backtesting Vault](https://royayush27.github.io/backtesting-vault/)
+
+[Study N2 on liquidity and breakout confirmation](7-closed/n2-liquidity-and-breakout-confirmation.html) found that waiting for confirmation cost more than it saved.
 
 [Study N1 on order flow before a Nasdaq breakout](7-closed/n1-order-flow-before-a-k8-entry.html) compared five filters with random skips. None showed a reliable improvement.
 
@@ -18,7 +20,7 @@ By Ayush Roy · [Open the pipeline](https://royayush27.github.io/research-pipeli
 | Potential contenders | Passed its main tests, with a serious doubt left | 2 |
 | Paper trading | Rules frozen, every new day logged without real money | 7 |
 | Live strategies | Passed all eight checks and in use | 2 |
-| Closed | Failed or withdrawn, with the reason | 114 |
+| Closed | Failed or withdrawn, with the reason | 115 |
 
 ## What a card shows
 
